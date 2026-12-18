@@ -1,0 +1,51 @@
+LM CAPACITY PROJECT - HOW TO RUN
+=============================================
+
+1. WHERE TO PUT THE DATA
+------------------------
+Put the CSV in the project's top folder, next to the scripts,
+with this exact name:
+
+  IMAGINARY-DUMMY_redis_kafka_2025-08_to_2026-07_full_year.csv
+
+  server-capacity-forecast\
+    IMAGINARY-DUMMY_redis_kafka_2025-08_to_2026-07_full_year.csv   <-- here
+    train.py
+    train_final.py
+    build_report.py
+    build_report_simple.py
+    make_runway_boards.py
+
+If you rename the file, change the name inside train.py and train_final.py too.
+
+
+2. INSTALL THE LIBRARIES (once)
+-------------------------------
+  pip install pandas numpy scikit-learn statsmodels lightgbm matplotlib openpyxl python-docx
+
+
+3. RUN (always from the project folder)
+---------------------------------------
+  cd "C:\path\to\server-capacity-forecast"
+
+  python train_final.py           -> creates outputs_final\  (models, metrics, charts, runway)
+  python build_report.py          -> creates outputs_final\02_mid_review_report.md + .docx
+  python make_runway_boards.py    -> creates outputs_runway_boards\  (trend-only / naive-only boards)
+  python build_report_simple.py   -> creates outputs_report_simple\  (plain-language report)
+
+Run them in this order: each later script reads the folders made by the earlier ones.
+
+Older script (earlier experiments):
+  python train.py no_rps          -> creates outputs_no_rps\
+  python train.py with_rps        -> creates outputs_with_rps\
+
+
+4. IMPORTANT
+------------
+- The scripts NEVER overwrite output folders. If a folder (e.g. outputs_final\)
+  already exists, the script stops. Rename or move the old folder first.
+- To keep the data file out of git, add this line to a file named .gitignore
+  in the project folder:
+    IMAGINARY-DUMMY_redis_kafka_2025-08_to_2026-07_full_year.csv
+- Data note: server CPU/memory are simulated for Aug-Nov 2025 and real for Dec 2025-Jul 2026;
+  TPS is real only for Aug-Dec 2025; RPS is real for all months.

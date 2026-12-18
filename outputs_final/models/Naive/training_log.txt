@@ -1,0 +1,27 @@
+MODEL: Naive
+start: 2026-12-17 08:57:34  end: 2026-12-17 08:57:38  (80/20 fits; walk-forward refits not timed)
+hyperparameters: none - prediction = value of the previous month
+train target months: 2025-11 .. 2026-05 (84 rows); test target months: 2026-06 .. 2026-07 (24 rows)
+statistical models (Naive/LinearTrend/Holt) use only the server's own series; they ignore the feature sets, so A and B results are identical.
+
+== feature set A (no RPS/TPS) ==
+[mem_max] no parameters
+   train MAE=1.992  test MAE=0.849  test R2=0.981  test MASE_vs_naive=1.000
+[mem_avg] no parameters
+   train MAE=1.148  test MAE=0.883  test R2=0.983  test MASE_vs_naive=1.000
+[cpu_max] no parameters
+   train MAE=6.440  test MAE=6.708  test R2=-1.723  test MASE_vs_naive=1.000
+[cpu_avg] no parameters
+   train MAE=0.774  test MAE=1.208  test R2=0.056  test MASE_vs_naive=1.000
+
+== feature set B (with RPS/TPS) ==
+[mem_max] no parameters
+   train MAE=1.992  test MAE=0.849  test R2=0.981  test MASE_vs_naive=1.000
+[mem_avg] no parameters
+   train MAE=1.148  test MAE=0.883  test R2=0.983  test MASE_vs_naive=1.000
+[cpu_max] no parameters
+   train MAE=6.440  test MAE=6.708  test R2=-1.723  test MASE_vs_naive=1.000
+[cpu_avg] no parameters
+   train MAE=0.774  test MAE=1.208  test R2=0.056  test MASE_vs_naive=1.000
+
+warnings: none

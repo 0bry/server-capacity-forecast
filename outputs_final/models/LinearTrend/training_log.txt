@@ -1,0 +1,27 @@
+MODEL: LinearTrend
+start: 2026-12-17 08:57:34  end: 2026-12-17 08:57:39  (80/20 fits; walk-forward refits not timed)
+hyperparameters: ordinary least-squares straight line on month index, one line per server, fit on that server's raw months up to the end of training
+train target months: 2025-11 .. 2026-05 (84 rows); test target months: 2026-06 .. 2026-07 (24 rows)
+statistical models (Naive/LinearTrend/Holt) use only the server's own series; they ignore the feature sets, so A and B results are identical.
+
+== feature set A (no RPS/TPS) ==
+[mem_max] slope per server (pts/month, fit Aug 2025-May 2026): KAFKA-01=+0.19, KAFKA-02=+0.59, KAFKA-03=+0.60, KAFKA-04=+0.39, KAFKA-05=+0.35, KAFKA-06=+0.33, REDIS-01=+1.67, REDIS-02=+1.70, REDIS-03=+1.25, REDIS-04=+1.83, REDIS-05=+1.74, REDIS-06=+1.35
+   train MAE=1.003  test MAE=1.259  test R2=0.965  test MASE_vs_naive=1.482
+[mem_avg] slope per server (pts/month, fit Aug 2025-May 2026): KAFKA-01=+0.28, KAFKA-02=+0.64, KAFKA-03=+0.62, KAFKA-04=+0.44, KAFKA-05=+0.37, KAFKA-06=+0.34, REDIS-01=+1.72, REDIS-02=+1.72, REDIS-03=+1.23, REDIS-04=+1.79, REDIS-05=+1.78, REDIS-06=+1.39
+   train MAE=0.313  test MAE=0.753  test R2=0.983  test MASE_vs_naive=0.853
+[cpu_max] slope per server (pts/month, fit Aug 2025-May 2026): KAFKA-01=+0.63, KAFKA-02=+0.84, KAFKA-03=+0.44, KAFKA-04=+1.01, KAFKA-05=+0.82, KAFKA-06=+0.55, REDIS-01=+1.28, REDIS-02=+0.59, REDIS-03=+0.36, REDIS-04=+1.71, REDIS-05=+0.69, REDIS-06=+0.31
+   train MAE=4.315  test MAE=5.192  test R2=-0.389  test MASE_vs_naive=0.774
+[cpu_avg] slope per server (pts/month, fit Aug 2025-May 2026): KAFKA-01=+0.53, KAFKA-02=+0.52, KAFKA-03=+0.62, KAFKA-04=+0.63, KAFKA-05=+0.64, KAFKA-06=+0.49, REDIS-01=+0.45, REDIS-02=+0.70, REDIS-03=+0.28, REDIS-04=+0.52, REDIS-05=+0.64, REDIS-06=+0.32
+   train MAE=0.644  test MAE=1.725  test R2=-0.370  test MASE_vs_naive=1.427
+
+== feature set B (with RPS/TPS) ==
+[mem_max] slope per server (pts/month, fit Aug 2025-May 2026): KAFKA-01=+0.19, KAFKA-02=+0.59, KAFKA-03=+0.60, KAFKA-04=+0.39, KAFKA-05=+0.35, KAFKA-06=+0.33, REDIS-01=+1.67, REDIS-02=+1.70, REDIS-03=+1.25, REDIS-04=+1.83, REDIS-05=+1.74, REDIS-06=+1.35
+   train MAE=1.003  test MAE=1.259  test R2=0.965  test MASE_vs_naive=1.482
+[mem_avg] slope per server (pts/month, fit Aug 2025-May 2026): KAFKA-01=+0.28, KAFKA-02=+0.64, KAFKA-03=+0.62, KAFKA-04=+0.44, KAFKA-05=+0.37, KAFKA-06=+0.34, REDIS-01=+1.72, REDIS-02=+1.72, REDIS-03=+1.23, REDIS-04=+1.79, REDIS-05=+1.78, REDIS-06=+1.39
+   train MAE=0.313  test MAE=0.753  test R2=0.983  test MASE_vs_naive=0.853
+[cpu_max] slope per server (pts/month, fit Aug 2025-May 2026): KAFKA-01=+0.63, KAFKA-02=+0.84, KAFKA-03=+0.44, KAFKA-04=+1.01, KAFKA-05=+0.82, KAFKA-06=+0.55, REDIS-01=+1.28, REDIS-02=+0.59, REDIS-03=+0.36, REDIS-04=+1.71, REDIS-05=+0.69, REDIS-06=+0.31
+   train MAE=4.315  test MAE=5.192  test R2=-0.389  test MASE_vs_naive=0.774
+[cpu_avg] slope per server (pts/month, fit Aug 2025-May 2026): KAFKA-01=+0.53, KAFKA-02=+0.52, KAFKA-03=+0.62, KAFKA-04=+0.63, KAFKA-05=+0.64, KAFKA-06=+0.49, REDIS-01=+0.45, REDIS-02=+0.70, REDIS-03=+0.28, REDIS-04=+0.52, REDIS-05=+0.64, REDIS-06=+0.32
+   train MAE=0.644  test MAE=1.725  test R2=-0.370  test MASE_vs_naive=1.427
+
+warnings: none

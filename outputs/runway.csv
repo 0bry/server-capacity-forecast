@@ -1,0 +1,49 @@
+id,service,source_last_month,target,model,limit_pct,last_actual,forecast_+24m,crosses_limit
+KAFKA-01,Kafka Broker,real,mem_max,Naive,60,29.08,29.08,>24 months
+KAFKA-01,Kafka Broker,real,mem_avg,Holt,60,27.65,32.72,>24 months
+KAFKA-01,Kafka Broker,real,cpu_max,Ridge,50,29.0,44.74,>24 months
+KAFKA-01,Kafka Broker,real,cpu_avg,Ridge,50,8.0,17.65,>24 months
+KAFKA-02,Kafka Broker,real,mem_max,Naive,60,18.07,18.07,>24 months
+KAFKA-02,Kafka Broker,real,mem_avg,Holt,60,16.99,31.5,>24 months
+KAFKA-02,Kafka Broker,real,cpu_max,Ridge,50,27.0,35.64,>24 months
+KAFKA-02,Kafka Broker,real,cpu_avg,Ridge,50,7.0,19.65,>24 months
+KAFKA-03,Kafka Broker,real,mem_max,Naive,60,32.29,32.29,>24 months
+KAFKA-03,Kafka Broker,real,mem_avg,Holt,60,30.83,41.46,>24 months
+KAFKA-03,Kafka Broker,real,cpu_max,Ridge,50,30.0,41.27,>24 months
+KAFKA-03,Kafka Broker,real,cpu_avg,Ridge,50,9.0,20.08,>24 months
+KAFKA-04,Kafka Broker,real,mem_max,Naive,60,31.53,31.53,>24 months
+KAFKA-04,Kafka Broker,real,mem_avg,Holt,60,29.72,39.2,>24 months
+KAFKA-04,Kafka Broker,real,cpu_max,Ridge,50,19.0,38.0,>24 months
+KAFKA-04,Kafka Broker,real,cpu_avg,Ridge,50,6.0,19.11,>24 months
+KAFKA-05,Kafka Broker,real,mem_max,Naive,60,16.43,16.43,>24 months
+KAFKA-05,Kafka Broker,real,mem_avg,Holt,60,13.99,18.22,>24 months
+KAFKA-05,Kafka Broker,real,cpu_max,Ridge,50,27.0,41.42,>24 months
+KAFKA-05,Kafka Broker,real,cpu_avg,Ridge,50,9.0,15.21,>24 months
+KAFKA-06,Kafka Broker,real,mem_max,Naive,60,15.91,15.91,>24 months
+KAFKA-06,Kafka Broker,real,mem_avg,Holt,60,14.25,21.61,>24 months
+KAFKA-06,Kafka Broker,real,cpu_max,Ridge,50,25.0,38.62,>24 months
+KAFKA-06,Kafka Broker,real,cpu_avg,Ridge,50,9.0,16.78,>24 months
+REDIS-01,Redis,real,mem_max,Naive,60,37.68,37.68,>24 months
+REDIS-01,Redis,real,mem_avg,Holt,60,36.23,77.86,2027-09
+REDIS-01,Redis,real,cpu_max,Ridge,50,22.0,18.03,>24 months
+REDIS-01,Redis,real,cpu_avg,Ridge,50,8.0,31.9,>24 months
+REDIS-02,Redis,real,mem_max,Naive,60,37.93,37.93,>24 months
+REDIS-02,Redis,real,mem_avg,Holt,60,35.9,77.07,2027-09
+REDIS-02,Redis,real,cpu_max,Ridge,50,27.0,20.08,>24 months
+REDIS-02,Redis,real,cpu_avg,Ridge,50,10.0,31.95,>24 months
+REDIS-03,Redis,real,mem_max,Naive,60,33.0,33.0,>24 months
+REDIS-03,Redis,real,mem_avg,Holt,60,31.44,60.58,2028-07
+REDIS-03,Redis,real,cpu_max,Ridge,50,31.0,25.47,>24 months
+REDIS-03,Redis,real,cpu_avg,Ridge,50,6.0,26.21,>24 months
+REDIS-04,Redis,real,mem_max,Naive,60,37.08,37.08,>24 months
+REDIS-04,Redis,real,mem_avg,Holt,60,35.6,78.49,2027-09
+REDIS-04,Redis,real,cpu_max,Ridge,50,26.0,13.89,>24 months
+REDIS-04,Redis,real,cpu_avg,Ridge,50,8.0,32.31,>24 months
+REDIS-05,Redis,real,mem_max,Naive,60,38.01,38.01,>24 months
+REDIS-05,Redis,real,mem_avg,Holt,60,36.3,79.06,2027-09
+REDIS-05,Redis,real,cpu_max,Ridge,50,31.0,16.09,>24 months
+REDIS-05,Redis,real,cpu_avg,Ridge,50,11.0,32.89,>24 months
+REDIS-06,Redis,real,mem_max,Naive,60,33.46,33.46,>24 months
+REDIS-06,Redis,real,mem_avg,Holt,60,31.85,64.78,2028-04
+REDIS-06,Redis,real,cpu_max,Ridge,50,25.0,19.81,>24 months
+REDIS-06,Redis,real,cpu_avg,Ridge,50,6.0,27.75,>24 months

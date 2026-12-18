@@ -1,0 +1,222 @@
+{
+ "lgbm_or_xgb": "LightGBM",
+ "best_per_feature_set": {
+  "A|mem_max": [
+   "Naive",
+   0.8491666666666665
+  ],
+  "A|mem_avg": [
+   "Holt",
+   0.7531065217795877
+  ],
+  "A|cpu_max": [
+   "Ridge",
+   4.0878014254476795
+  ],
+  "A|cpu_avg": [
+   "Ridge",
+   1.072117989859631
+  ],
+  "B|mem_max": [
+   "Naive",
+   0.8491666666666665
+  ],
+  "B|mem_avg": [
+   "Holt",
+   0.7531065217795877
+  ],
+  "B|cpu_max": [
+   "RandomForest",
+   5.01979093413566
+  ],
+  "B|cpu_avg": [
+   "Ridge",
+   1.1477574411395377
+  ]
+ },
+ "overall_best": {
+  "mem_max": [
+   "Naive",
+   "A",
+   0.8491666666666665
+  ],
+  "mem_avg": [
+   "Holt",
+   "A",
+   0.7531065217795877
+  ],
+  "cpu_max": [
+   "Ridge",
+   "A",
+   4.0878014254476795
+  ],
+  "cpu_avg": [
+   "Ridge",
+   "A",
+   1.072117989859631
+  ]
+ },
+ "best_ml_mem_avg": [
+  "Ridge",
+  "A",
+  0.8992622533930253
+ ],
+ "busiest_redis": "REDIS-05",
+ "busiest_redis_mem_avg_jul": 36.3,
+ "busiest_redis_trend_cross": "2027-09",
+ "redis_slope_mem_avg_all12": {
+  "REDIS-01": 1.73,
+  "REDIS-02": 1.7,
+  "REDIS-03": 1.19,
+  "REDIS-04": 1.77,
+  "REDIS-05": 1.78,
+  "REDIS-06": 1.35
+ },
+ "redis_slope_mem_avg_real8": {
+  "REDIS-01": 1.74,
+  "REDIS-02": 1.69,
+  "REDIS-03": 1.22,
+  "REDIS-04": 1.76,
+  "REDIS-05": 1.77,
+  "REDIS-06": 1.35
+ },
+ "kafka_slope_mem_avg_all12": {
+  "KAFKA-01": 0.16,
+  "KAFKA-02": 0.59,
+  "KAFKA-03": 0.55,
+  "KAFKA-04": 0.35,
+  "KAFKA-05": 0.25,
+  "KAFKA-06": 0.27
+ },
+ "redis_mem_avg_jul_mean": 34.55333333333333,
+ "cpu_avg_max_seen": 11.0,
+ "cpu_max_max_seen": 47.0,
+ "cpu_max_max_redis_jul": 31.0,
+ "corr_rps_vs_redis_mem_avg": -0.7257103795531324,
+ "corr_rps_vs_redis_mem_avg_real": 0.03232595655261149,
+ "corr_tps_avg_vs_redis_mem_avg": 0.8377630264212543,
+ "runway_status_counts": {
+  "GREEN": 48
+ },
+ "runway_non_green": [],
+ "trend_crossings": [
+  {
+   "server": "REDIS-01",
+   "metric": "mem_max",
+   "trend_crossing": "2027-09"
+  },
+  {
+   "server": "REDIS-01",
+   "metric": "mem_avg",
+   "trend_crossing": "2027-09"
+  },
+  {
+   "server": "REDIS-02",
+   "metric": "mem_max",
+   "trend_crossing": "2027-09"
+  },
+  {
+   "server": "REDIS-02",
+   "metric": "mem_avg",
+   "trend_crossing": "2027-09"
+  },
+  {
+   "server": "REDIS-02",
+   "metric": "cpu_max",
+   "trend_crossing": "2028-03"
+  },
+  {
+   "server": "REDIS-03",
+   "metric": "mem_max",
+   "trend_crossing": "2028-07"
+  },
+  {
+   "server": "REDIS-03",
+   "metric": "mem_avg",
+   "trend_crossing": "2028-07"
+  },
+  {
+   "server": "REDIS-04",
+   "metric": "mem_max",
+   "trend_crossing": "2027-09"
+  },
+  {
+   "server": "REDIS-04",
+   "metric": "mem_avg",
+   "trend_crossing": "2027-09"
+  },
+  {
+   "server": "REDIS-04",
+   "metric": "cpu_max",
+   "trend_crossing": "2028-03"
+  },
+  {
+   "server": "REDIS-05",
+   "metric": "mem_max",
+   "trend_crossing": "2027-09"
+  },
+  {
+   "server": "REDIS-05",
+   "metric": "mem_avg",
+   "trend_crossing": "2027-09"
+  },
+  {
+   "server": "REDIS-05",
+   "metric": "cpu_max",
+   "trend_crossing": "2028-02"
+  },
+  {
+   "server": "REDIS-06",
+   "metric": "mem_max",
+   "trend_crossing": "2028-05"
+  },
+  {
+   "server": "REDIS-06",
+   "metric": "mem_avg",
+   "trend_crossing": "2028-04"
+  }
+ ],
+ "best_crossings": [
+  {
+   "server": "REDIS-01",
+   "metric": "mem_avg",
+   "best_model_crossing": "2027-09"
+  },
+  {
+   "server": "REDIS-02",
+   "metric": "mem_avg",
+   "best_model_crossing": "2027-09"
+  },
+  {
+   "server": "REDIS-03",
+   "metric": "mem_avg",
+   "best_model_crossing": "2028-07"
+  },
+  {
+   "server": "REDIS-04",
+   "metric": "mem_avg",
+   "best_model_crossing": "2027-09"
+  },
+  {
+   "server": "REDIS-05",
+   "metric": "mem_avg",
+   "best_model_crossing": "2027-09"
+  },
+  {
+   "server": "REDIS-06",
+   "metric": "mem_avg",
+   "best_model_crossing": "2028-04"
+  }
+ ],
+ "warnings": {
+  "Naive": [],
+  "LinearTrend": [],
+  "Holt": [
+   "RuntimeWarning: divide by zero encountered in log",
+   "RuntimeWarning: invalid value encountered in scalar add"
+  ],
+  "Ridge": [],
+  "RandomForest": [],
+  "LightGBM": []
+ }
+}

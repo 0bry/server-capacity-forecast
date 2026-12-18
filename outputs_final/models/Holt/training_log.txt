@@ -1,0 +1,29 @@
+MODEL: Holt
+start: 2026-12-17 08:57:34  end: 2026-12-17 08:57:39  (80/20 fits; walk-forward refits not timed)
+hyperparameters: statsmodels ExponentialSmoothing(trend='add', seasonal=None), smoothing parameters estimated by maximum likelihood, one model per server
+train target months: 2025-11 .. 2026-05 (84 rows); test target months: 2026-06 .. 2026-07 (24 rows)
+statistical models (Naive/LinearTrend/Holt) use only the server's own series; they ignore the feature sets, so A and B results are identical.
+
+== feature set A (no RPS/TPS) ==
+[mem_max] smoothing parameters per server (alpha=level, beta=trend): KAFKA-01: a=0.00, b=0.00, KAFKA-02: a=0.00, b=0.00, KAFKA-03: a=0.00, b=0.00, KAFKA-04: a=0.00, b=0.00, KAFKA-05: a=0.00, b=0.00, KAFKA-06: a=0.00, b=0.00, REDIS-01: a=0.00, b=0.00, REDIS-02: a=0.00, b=0.00, REDIS-03: a=0.00, b=0.00, REDIS-04: a=0.00, b=0.00, REDIS-05: a=0.00, b=0.00, REDIS-06: a=0.00, b=0.00
+   train MAE=1.003  test MAE=1.259  test R2=0.965  test MASE_vs_naive=1.482
+[mem_avg] smoothing parameters per server (alpha=level, beta=trend): KAFKA-01: a=0.00, b=0.00, KAFKA-02: a=0.00, b=0.00, KAFKA-03: a=0.00, b=0.00, KAFKA-04: a=0.00, b=0.00, KAFKA-05: a=0.00, b=0.00, KAFKA-06: a=0.00, b=0.00, REDIS-01: a=0.00, b=0.00, REDIS-02: a=0.00, b=0.00, REDIS-03: a=0.00, b=0.00, REDIS-04: a=0.00, b=0.00, REDIS-05: a=0.00, b=0.00, REDIS-06: a=0.00, b=0.00
+   train MAE=0.313  test MAE=0.753  test R2=0.983  test MASE_vs_naive=0.853
+[cpu_max] smoothing parameters per server (alpha=level, beta=trend): KAFKA-01: a=0.00, b=0.00, KAFKA-02: a=0.00, b=0.00, KAFKA-03: a=0.00, b=0.00, KAFKA-04: a=0.00, b=0.00, KAFKA-05: a=0.00, b=0.00, KAFKA-06: a=0.00, b=0.00, REDIS-01: a=0.00, b=0.00, REDIS-02: a=0.00, b=0.00, REDIS-03: a=0.00, b=0.00, REDIS-04: a=0.00, b=0.00, REDIS-05: a=0.00, b=0.00, REDIS-06: a=0.00, b=0.00
+   train MAE=4.315  test MAE=5.192  test R2=-0.389  test MASE_vs_naive=0.774
+[cpu_avg] smoothing parameters per server (alpha=level, beta=trend): KAFKA-01: a=0.00, b=0.00, KAFKA-02: a=0.00, b=0.00, KAFKA-03: a=0.00, b=0.00, KAFKA-04: a=0.83, b=0.83, KAFKA-05: a=0.00, b=0.00, KAFKA-06: a=0.00, b=0.00, REDIS-01: a=0.00, b=0.00, REDIS-02: a=0.00, b=0.00, REDIS-03: a=1.00, b=1.00, REDIS-04: a=0.00, b=0.00, REDIS-05: a=1.00, b=0.00, REDIS-06: a=0.00, b=0.00
+   train MAE=0.582  test MAE=1.937  test R2=-0.986  test MASE_vs_naive=1.603
+
+== feature set B (with RPS/TPS) ==
+[mem_max] smoothing parameters per server (alpha=level, beta=trend): KAFKA-01: a=0.00, b=0.00, KAFKA-02: a=0.00, b=0.00, KAFKA-03: a=0.00, b=0.00, KAFKA-04: a=0.00, b=0.00, KAFKA-05: a=0.00, b=0.00, KAFKA-06: a=0.00, b=0.00, REDIS-01: a=0.00, b=0.00, REDIS-02: a=0.00, b=0.00, REDIS-03: a=0.00, b=0.00, REDIS-04: a=0.00, b=0.00, REDIS-05: a=0.00, b=0.00, REDIS-06: a=0.00, b=0.00
+   train MAE=1.003  test MAE=1.259  test R2=0.965  test MASE_vs_naive=1.482
+[mem_avg] smoothing parameters per server (alpha=level, beta=trend): KAFKA-01: a=0.00, b=0.00, KAFKA-02: a=0.00, b=0.00, KAFKA-03: a=0.00, b=0.00, KAFKA-04: a=0.00, b=0.00, KAFKA-05: a=0.00, b=0.00, KAFKA-06: a=0.00, b=0.00, REDIS-01: a=0.00, b=0.00, REDIS-02: a=0.00, b=0.00, REDIS-03: a=0.00, b=0.00, REDIS-04: a=0.00, b=0.00, REDIS-05: a=0.00, b=0.00, REDIS-06: a=0.00, b=0.00
+   train MAE=0.313  test MAE=0.753  test R2=0.983  test MASE_vs_naive=0.853
+[cpu_max] smoothing parameters per server (alpha=level, beta=trend): KAFKA-01: a=0.00, b=0.00, KAFKA-02: a=0.00, b=0.00, KAFKA-03: a=0.00, b=0.00, KAFKA-04: a=0.00, b=0.00, KAFKA-05: a=0.00, b=0.00, KAFKA-06: a=0.00, b=0.00, REDIS-01: a=0.00, b=0.00, REDIS-02: a=0.00, b=0.00, REDIS-03: a=0.00, b=0.00, REDIS-04: a=0.00, b=0.00, REDIS-05: a=0.00, b=0.00, REDIS-06: a=0.00, b=0.00
+   train MAE=4.315  test MAE=5.192  test R2=-0.389  test MASE_vs_naive=0.774
+[cpu_avg] smoothing parameters per server (alpha=level, beta=trend): KAFKA-01: a=0.00, b=0.00, KAFKA-02: a=0.00, b=0.00, KAFKA-03: a=0.00, b=0.00, KAFKA-04: a=0.83, b=0.83, KAFKA-05: a=0.00, b=0.00, KAFKA-06: a=0.00, b=0.00, REDIS-01: a=0.00, b=0.00, REDIS-02: a=0.00, b=0.00, REDIS-03: a=1.00, b=1.00, REDIS-04: a=0.00, b=0.00, REDIS-05: a=1.00, b=0.00, REDIS-06: a=0.00, b=0.00
+   train MAE=0.582  test MAE=1.937  test R2=-0.986  test MASE_vs_naive=1.603
+
+warnings: 
+  RuntimeWarning: divide by zero encountered in log
+  RuntimeWarning: invalid value encountered in scalar add

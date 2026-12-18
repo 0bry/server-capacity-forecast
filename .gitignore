@@ -1,0 +1,7 @@
+IMAGINARY-DUMMY_redis_kafka_2025-08_to_2026-07_full_year.csv
+__pycache__/
+~$*
+# data-level outputs (kept local only)
+training_data*.csv
+predictions.csv
+walk_forward_all_forecasts.csv

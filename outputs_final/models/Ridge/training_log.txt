@@ -1,0 +1,29 @@
+MODEL: Ridge
+start: 2026-12-17 08:57:34  end: 2026-12-17 08:57:39  (80/20 fits; walk-forward refits not timed)
+hyperparameters: StandardScaler + Ridge(alpha=1.0), pooled over all 12 servers
+train target months: 2025-11 .. 2026-05 (84 rows); test target months: 2026-06 .. 2026-07 (24 rows)
+pooled model: one model per target over all 12 servers.
+
+== feature set A (no RPS/TPS) ==
+features (20): svc_Redis, svc_Kafka, group, m_sin, m_cos, is_lebaran, is_year_end, is_harbolnas, mem_max_lag1, mem_max_lag2, mem_max_lag3, mem_avg_lag1, mem_avg_lag2, mem_avg_lag3, cpu_max_lag1, cpu_max_lag2, cpu_max_lag3, cpu_avg_lag1, cpu_avg_lag2, cpu_avg_lag3
+[mem_max] alpha=1.0, intercept=26.609; top coefficients (standardized inputs): mem_avg_lag1=+3.611, mem_avg_lag3=+1.864, svc_Kafka=-1.233, svc_Redis=+1.233, mem_avg_lag2=+1.209, is_year_end=+1.070, cpu_avg_lag1=+0.559, mem_max_lag2=-0.554
+   train MAE=0.955  test MAE=1.022  test R2=0.976  test MASE_vs_naive=1.204
+[mem_avg] alpha=1.0, intercept=24.325; top coefficients (standardized inputs): mem_avg_lag1=+2.269, mem_avg_lag3=+1.174, mem_avg_lag2=+0.915, mem_max_lag1=+0.710, mem_max_lag2=+0.676, is_harbolnas=+0.452, svc_Kafka=-0.394, svc_Redis=+0.394
+   train MAE=0.432  test MAE=0.899  test R2=0.979  test MASE_vs_naive=1.019
+[cpu_max] alpha=1.0, intercept=21.679; top coefficients (standardized inputs): mem_avg_lag3=-4.903, mem_max_lag1=+3.952, mem_max_lag2=+3.381, is_harbolnas=-2.919, mem_avg_lag1=-2.597, m_sin=-1.783, mem_max_lag3=+1.464, mem_avg_lag2=-1.422
+   train MAE=4.484  test MAE=4.088  test R2=0.069  test MASE_vs_naive=0.609
+[cpu_avg] alpha=1.0, intercept=3.750; top coefficients (standardized inputs): cpu_avg_lag1=+0.617, m_cos=-0.533, is_harbolnas=-0.452, mem_max_lag2=-0.432, mem_max_lag1=-0.400, mem_avg_lag1=+0.305, mem_max_lag3=+0.244, cpu_avg_lag2=+0.240
+   train MAE=0.550  test MAE=1.072  test R2=0.393  test MASE_vs_naive=0.887
+
+== feature set B (with RPS/TPS) ==
+features (29): svc_Redis, svc_Kafka, group, m_sin, m_cos, is_lebaran, is_year_end, is_harbolnas, mem_max_lag1, mem_max_lag2, mem_max_lag3, mem_avg_lag1, mem_avg_lag2, mem_avg_lag3, cpu_max_lag1, cpu_max_lag2, cpu_max_lag3, cpu_avg_lag1, cpu_avg_lag2, cpu_avg_lag3, rps_lag1, rps_lag2, rps_lag3, tps_avg_lag1, tps_avg_lag2, tps_avg_lag3, tps_max_lag1, tps_max_lag2, tps_max_lag3
+[mem_max] alpha=1.0, intercept=26.609; top coefficients (standardized inputs): mem_avg_lag1=+3.501, mem_avg_lag3=+1.886, svc_Kafka=-1.233, svc_Redis=+1.233, mem_avg_lag2=+1.184, is_year_end=+0.900, cpu_avg_lag1=+0.583, mem_max_lag1=-0.507
+   train MAE=0.956  test MAE=1.983  test R2=0.917  test MASE_vs_naive=2.336
+[mem_avg] alpha=1.0, intercept=24.325; top coefficients (standardized inputs): mem_avg_lag1=+2.291, mem_avg_lag3=+1.140, mem_avg_lag2=+1.100, mem_max_lag1=+0.897, svc_Kafka=-0.387, svc_Redis=+0.387, mem_max_lag2=+0.386, cpu_avg_lag1=+0.244
+   train MAE=0.406  test MAE=0.932  test R2=0.977  test MASE_vs_naive=1.056
+[cpu_max] alpha=1.0, intercept=21.679; top coefficients (standardized inputs): mem_avg_lag3=-5.230, mem_max_lag1=+4.472, is_year_end=-1.508, mem_max_lag2=+1.351, mem_avg_lag1=-1.282, group=-1.157, rps_lag2=-1.105, cpu_max_lag2=+0.910
+   train MAE=4.448  test MAE=5.810  test R2=-0.629  test MASE_vs_naive=0.866
+[cpu_avg] alpha=1.0, intercept=3.750; top coefficients (standardized inputs): cpu_avg_lag1=+0.608, mem_max_lag1=-0.469, mem_max_lag2=-0.373, mem_avg_lag1=+0.357, mem_max_lag3=+0.258, cpu_avg_lag2=+0.240, m_cos=-0.224, tps_avg_lag1=+0.166
+   train MAE=0.551  test MAE=1.148  test R2=0.286  test MASE_vs_naive=0.950
+
+warnings: none
